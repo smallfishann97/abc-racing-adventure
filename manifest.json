@@ -1,0 +1,16 @@
+{
+  "name": "ABC 萌車大冒險｜Unit 3 Q版3D英文學習樂園",
+  "short_name": "ABC萌車冒險",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff8ee",
+  "theme_color": "#f2a43b",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

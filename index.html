@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-font-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABC 萌車大冒險｜Unit 3 What's This? Q版3D英文賽車樂園</title>
+  <meta name="theme-color" content="#f2a43b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 🔥 連續答對即時連勝火苗橫幅（致敬數學遊戲冒險島） -->
+  <div id="streak-toast-banner" class="streak-toast-banner hidden" role="status" aria-live="polite"></div>
+  <!-- 浮動加分提示層 -->
+  <div id="floating-fx-layer" aria-hidden="true"></div>
+
+  <!-- 頂部精品 Q 版導覽列 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="回到 Q 版賽車大賽">
+        <div class="brand-logo-badge" id="headerCarThumb" aria-hidden="true"></div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>ABC 萌車大冒險</h1>
+            <span class="unit-pill en-font">Unit 3 · What's This?</span>
+          </div>
+          <p class="subtitle">🏁 Q版賽車競速・點字即發音・24題模擬考題庫</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- 四段字體大小調整器（致敬數學遊戲冒險島） -->
+        <div class="font-size-control" role="group" aria-label="字體大小調整">
+          <span class="tool-hint">字</span>
+          <button type="button" class="fs-btn" data-fs="sm">小</button>
+          <button type="button" class="fs-btn active" data-fs="md">中</button>
+          <button type="button" class="fs-btn" data-fs="lg">大</button>
+          <button type="button" class="fs-btn" data-fs="xl">特大</button>
+        </div>
+
+        <button class="pill-btn" id="speedToggleBtn" title="切換語音朗讀速度">
+          <span id="speedIcon">🐇</span>
+          <span id="speedLabel">正常語速</span>
+        </button>
+        <div class="tool-pill-group" title="可愛背景音樂">
+          <button class="pill-btn-inner" id="bgmToggleBtn">🎵 音樂關</button>
+          <select id="bgmTrackSelect" class="mini-select" aria-label="背景音樂曲風">
+            <option value="race">🏎️ 賽車曲</option>
+            <option value="musicbox">🎵 八音盒</option>
+            <option value="carnival">🎡 遊樂園</option>
+          </select>
+        </div>
+        <div class="tool-pill-group" title="護眼定時提醒">
+          <span>👀</span>
+          <select id="eyecareSelect" class="mini-select" aria-label="護眼提醒時間">
+            <option value="20" selected>20分</option>
+            <option value="15">15分</option>
+            <option value="30">30分</option>
+            <option value="0">關閉</option>
+          </select>
+          <span class="eyecare-badge" id="eyecareBadge">20:00</span>
+        </div>
+        <button class="pill-btn" id="sfxToggleBtn" title="開關互動音效">
+          <span id="sfxIcon">🔔</span>
+          <span>音效開</span>
+        </button>
+        <div class="star-counter" title="答題與賽車獲勝收集星星，解鎖更多 Q 版賽車！">
+          <span class="star-icon">⭐</span>
+          <span id="starCount">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 大賽道學習站導覽 -->
+    <nav class="main-nav" aria-label="學習單元導覽">
+      <button class="nav-tab active" data-tab="race">
+        <span class="tab-emoji">🏁</span>
+        <span>Q版賽車大賽</span>
+      </button>
+      <button class="nav-tab" data-tab="words">
+        <span class="tab-emoji">📚</span>
+        <span>文具單字</span>
+      </button>
+      <button class="nav-tab" data-tab="grammar">
+        <span class="tab-emoji">💬</span>
+        <span>句型與 a / an</span>
+      </button>
+      <button class="nav-tab" data-tab="phonics">
+        <span class="tab-emoji">🔤</span>
+        <span>自然發音 Pp–Tt</span>
+      </button>
+      <button class="nav-tab" data-tab="story">
+        <span class="tab-emoji">📖</span>
+        <span>故事與歌曲</span>
+      </button>
+      <button class="nav-tab" data-tab="discover">
+        <span class="tab-emoji">📕</span>
+        <span>書籍探索</span>
+      </button>
+      <button class="nav-tab" data-tab="quiz">
+        <span class="tab-emoji">📝</span>
+        <span>模擬考與測驗</span>
+      </button>
+      <button class="nav-tab" data-tab="awards">
+        <span class="tab-emoji">🏆</span>
+        <span>錯題與獎狀</span>
+        <span class="nav-badge hidden" id="mistakeNavBadge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- ==================== TAB 0: Q版賽車大賽（主模式） ==================== -->
+    <section class="tab-panel active" id="panel-race">
+      <!-- 繪本風格主視覺橫幅 -->
+      <div class="island-hero">
+        <div class="island-hero-left">
+          <div class="island-crest">🍃 完全免費・Q版繪本賽車・點字發音 🍃</div>
+          <h2>ABC 萌車大冒險 <span class="en-font hero-en-sub">Grand Prix!</span></h2>
+          <p>挑選你最喜歡的 <strong>Q 版萌萌賽車</strong>，答對 Unit 3 英文題目就能噴射氮氣加速衝向終點、收集星星解鎖全部車庫！</p>
+          <div class="race-track-selector" id="raceTrackSelector">
+            <button class="track-pill active" data-track="mix">🌈 綜合大獎賽</button>
+            <button class="track-pill" data-track="stationery">✏️ 文具衝刺賽</button>
+            <button class="track-pill" data-track="aan">🥋 a / an 甩尾賽</button>
+            <button class="track-pill" data-track="phonics">🔤 Pp–Tt 氮氣賽</button>
+            <button class="track-pill" data-track="speaking">🎤 口說加速賽</button>
+            <button class="track-pill" data-track="pk">👥 雙人 PK 賽</button>
+          </div>
+        </div>
+        <div class="island-hero-right">
+          <div class="hero-car-showcase">
+            <div class="hero-cloud c1">☁️</div>
+            <div class="hero-cloud c2">☁️</div>
+            <div class="hero-star s1">⭐</div>
+            <div class="hero-car-svg" id="heroCarSvg"></div>
+            <div class="hero-car-name" id="heroCarName">橘子閃電號</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🏁 Q 版雙線即時賽道舞台 -->
+      <div class="card-panel race-arena-card">
+        <div class="race-hud">
+          <div class="hud-chip">
+            <span>🏁 賽道：</span>
+            <strong id="raceTrackName">🌈 綜合大獎賽</strong>
+          </div>
+          <div class="hud-chip">
+            <span>📍 進度：</span>
+            <strong id="raceLapText">0 / 8 格</strong>
+          </div>
+          <div class="hud-chip hud-combo">
+            <span>🔥 連勝：</span>
+            <strong id="raceComboText">0</strong>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+            <button class="action-btn btn-yellow" id="raceCamBtn" style="padding:0.42rem 0.9rem;font-size:0.86rem">🎥 跟車視角</button>
+            <button class="action-btn btn-soft" id="raceRestartBtn" style="padding:0.42rem 0.9rem;font-size:0.86rem">🔄 重新開跑</button>
+          </div>
+        </div>
+
+        <!-- ✨ 真 3D 互動賽道舞台（Three.js，按住可 360° 旋轉） -->
+        <div class="racetrack-3d-wrap" id="racetrack3DWrap">
+          <div class="racetrack-3d-canvas" id="race3DContainer"></div>
+          <div class="racetrack-3d-hint">🌀 按住畫面拖曳可 360° 旋轉 3D 賽道與立體 Q 版小車！</div>
+        </div>
+
+        <!-- 2D 備援賽道（若離線未載入 Three.js 時自動顯示） -->
+        <div class="racetrack-scene hidden" id="racetrackScene">
+          <div class="track-scenery-top">
+            <span>🌳</span><span>☁️</span><span>🚩</span><span>⭐</span><span>🌳</span><span>🏠</span><span>☁️</span><span>🏁</span>
+          </div>
+
+          <div class="track-asphalt">
+            <div class="finish-line-strip" aria-hidden="true"></div>
+
+            <!-- 玩家賽道 -->
+            <div class="track-lane lane-player">
+              <span class="lane-tag">YOU</span>
+              <div class="racer-wrapper" id="playerRacer" style="left: 2%">
+                <div class="turbo-flame hidden" id="playerTurbo">🔥💨</div>
+                <div class="racer-car-svg" id="playerCarSvg"></div>
+                <div class="racer-bubble hidden" id="playerBubble">TURBO!</div>
+              </div>
+            </div>
+
+            <div class="lane-divider"></div>
+
+            <!-- 對手阿布賽道 -->
+            <div class="track-lane lane-rival">
+              <span class="lane-tag rival-tag">ABU</span>
+              <div class="racer-wrapper" id="rivalRacer" style="left: 2%">
+                <div class="racer-car-svg" id="rivalCarSvg"></div>
+                <div class="racer-bubble hidden" id="rivalBubble">衝呀！</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="track-scenery-bottom">
+            <span>🌼</span><span>🍀</span><span>🎈</span><span>🌼</span><span>🍀</span><span>🎉</span><span>🌼</span>
+          </div>
+        </div>
+
+        <!-- 賽車答題控制台 / 頒獎台 -->
+        <div class="race-question-panel" id="raceQuestionPanel"></div>
+      </div>
+
+      <!-- 🚗 Q 版賽車車庫與 3D 改裝商店 -->
+      <div class="card-panel mt-lg">
+        <div class="panel-title-row">
+          <h3>🚗 Q 版萌萌賽車車庫（點選立即換車）</h3>
+          <span class="hint-badge">答題與完賽集 ⭐ 星星即可解鎖新車與改裝！</span>
+        </div>
+        <div class="garage-grid" id="garageGrid"></div>
+
+        <div class="shop-divider"></div>
+        <div class="shop-row">
+          <div>
+            <h4>🎨 3D 主題賽道切換</h4>
+            <div class="shop-pills" id="themeShopPills"></div>
+          </div>
+          <div>
+            <h4>🔥 3D 氮氣尾焰改裝</h4>
+            <div class="shop-pills" id="nitroShopPills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: WORDS ==================== -->
+    <section class="tab-panel" id="panel-words">
+      <div class="section-hero hero-gold-warm">
+        <div>
+          <span class="hero-tag">Target Language · p.44 &amp; p.92</span>
+          <h2>📚 文具單字與日常用語</h2>
+          <p>點擊任何一張卡片聽英文發音，或切換成「3D 翻轉閃卡模式」考考自己！</p>
+        </div>
+        <div class="hero-actions">
+          <button class="action-btn btn-white" id="playAllWordsBtn">🔊 連續朗讀文具單字</button>
+          <button class="action-btn btn-yellow" id="toggleFlashcardBtn">🃏 切換翻轉閃卡</button>
+        </div>
+      </div>
+
+      <div class="subsection-header">
+        <h3>✏️ 文具單字 Stationery</h3>
+        <span class="hint-badge">點卡片聽發音 · 點「例句」聽完整句子</span>
+      </div>
+      <div class="stationery-grid" id="stationeryGrid"></div>
+
+      <!-- Flashcard Mode -->
+      <div class="flashcard-stage hidden" id="flashcardStage">
+        <div class="flashcard-progress" id="flashcardProgress">1 / 6</div>
+        <div class="flashcard-wrap" id="flashcardWrap" role="button" tabindex="0" aria-label="點擊翻轉閃卡">
+          <div class="flashcard-inner" id="flashcardInner">
+            <div class="flashcard-front">
+              <div class="fc-svg" id="fcSvg"></div>
+              <div class="fc-hint">點擊卡片翻面看答案 👆</div>
+            </div>
+            <div class="flashcard-back">
+              <div class="fc-phrase en-font" id="fcPhrase"></div>
+              <div class="fc-phonetic" id="fcPhonetic"></div>
+              <div class="fc-zh" id="fcZh"></div>
+              <div class="fc-sentence en-font" id="fcSentence"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button class="action-btn btn-soft" id="fcPrevBtn">⬅️ 上一張</button>
+          <button class="action-btn btn-primary" id="fcSpeakBtn">🔊 聽發音</button>
+          <button class="action-btn btn-soft" id="fcNextBtn">下一張 ➡️</button>
+        </div>
+      </div>
+
+      <div class="subsection-header mt-lg">
+        <h3>🌟 核心字彙 Words</h3>
+      </div>
+      <div class="core-words-grid" id="coreWordsGrid"></div>
+
+      <div class="subsection-header mt-lg">
+        <h3>🗣️ 日常用語 Daily Talk (p.46 &amp; p.92)</h3>
+      </div>
+      <div class="daily-talk-grid" id="dailyTalkGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 2: GRAMMAR & SENTENCES ==================== -->
+    <section class="tab-panel" id="panel-grammar">
+      <div class="section-hero hero-mint-warm">
+        <div>
+          <span class="hero-tag">Sentences &amp; Kung Fu Abu · p.44–45, p.52</span>
+          <h2>💬 句型互動教室與 a / an 文法</h2>
+          <p>學會分辨近的 <strong>this</strong> 與遠的 <strong>that</strong>，以及什麼時候要用 <strong>a</strong> 或 <strong>an</strong>！</p>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="panel-title-row">
+          <h3>👉 句型模擬器：What's this? vs What's that?</h3>
+          <div class="distance-toggle" role="group" aria-label="選擇距離">
+            <button class="toggle-opt active" data-dist="this">👆 近距離 (this 這個)</button>
+            <button class="toggle-opt" data-dist="that">👉 遠距離 (that 那個)</button>
+          </div>
+        </div>
+
+        <div class="simulator-stage" id="simulatorStage">
+          <div class="sim-character">
+            <div class="sim-avatar">👧🏻</div>
+            <div class="sim-speech bubble-q" id="simQuestionBtn" role="button" tabindex="0">
+              <span class="en-font" id="simQuestionText">What's this?</span>
+              <small id="simQuestionZh">這是什麼？</small>
+              <span class="speak-pill">🔊</span>
+            </div>
+          </div>
+
+          <div class="sim-pointer" id="simPointer">
+            <span class="pointer-arrow" id="pointerArrow">👆</span>
+            <span class="pointer-label" id="pointerLabel">就在手邊（近）</span>
+          </div>
+
+          <div class="sim-item-box" id="simItemBox">
+            <div class="sim-item-svg" id="simItemSvg"></div>
+            <div class="sim-speech bubble-a" id="simAnswerBtn" role="button" tabindex="0">
+              <span class="en-font" id="simAnswerText">It's an eraser.</span>
+              <small id="simAnswerZh">它是一塊橡皮擦。</small>
+              <span class="speak-pill">🔊</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-selector">
+          <span class="selector-label">換一個文具試試看：</span>
+          <div class="sim-item-pills" id="simItemPills"></div>
+          <button class="action-btn btn-primary" id="simPlayDialogBtn">🔊 朗讀整組對話</button>
+        </div>
+      </div>
+
+      <div class="card-panel mt-lg">
+        <div class="panel-title-row">
+          <h3>🥋 Kung Fu Abu 文法秘笈：是 a 還是 an？ (p.52)</h3>
+        </div>
+
+        <div class="rule-banner">
+          <div class="rule-box rule-an">
+            <div class="rule-badge en-font">an</div>
+            <div>
+              <strong>母音 <span class="vowel-chips"><span>a</span><span>e</span><span>i</span><span>o</span><span>u</span></span> 開頭要用 an！</strong>
+              <p>例如：an <u>a</u>pple、an <u>e</u>raser、an <u>i</u>nsect、an <u>o</u>x、an <u>u</u>mbrella</p>
+            </div>
+          </div>
+          <div class="rule-box rule-a">
+            <div class="rule-badge en-font">a</div>
+            <div>
+              <strong>其他子音開頭都用 a！</strong>
+              <p>例如：a <u>b</u>ook、a <u>c</u>at、a <u>d</u>uck、a <u>p</u>encil、a <u>r</u>uler</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="aan-examples-grid" id="aanExamplesGrid"></div>
+
+        <div class="match-game-box">
+          <div class="match-header">
+            <div>
+              <h4>🌟 Your Turn! Read and Match 課本配對挑戰 (p.52)</h4>
+              <p>先點選下方單字，再點擊上面的 <strong>a</strong> 或 <strong>an</strong> 完成配對！</p>
+            </div>
+            <button class="action-btn btn-soft" id="resetMatchBtn">🔄 重新挑戰</button>
+          </div>
+
+          <div class="match-targets">
+            <button class="match-bucket bucket-a" id="bucketA" data-article="a">
+              <span class="bucket-icon">⭐</span>
+              <span class="bucket-label en-font">a</span>
+              <small>子音開頭</small>
+              <div class="bucket-items" id="bucketAItems"></div>
+            </button>
+            <button class="match-bucket bucket-an" id="bucketAn" data-article="an">
+              <span class="bucket-icon">🌷</span>
+              <span class="bucket-label en-font">an</span>
+              <small>母音 a, e, i, o, u 開頭</small>
+              <div class="bucket-items" id="bucketAnItems"></div>
+            </button>
+          </div>
+
+          <div class="match-word-bank" id="matchWordBank"></div>
+          <div class="match-feedback" id="matchFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PHONICS ==================== -->
+    <section class="tab-panel" id="panel-phonics">
+      <div class="section-hero hero-coral-warm">
+        <div>
+          <span class="hero-tag">ABC Rocks · p.48–49 &amp; p.92</span>
+          <h2>🔤 自然發音 Pp, Qq, Rr, Ss, Tt</h2>
+          <p>點擊字母卡片聽發音口訣，點擊單字卡片聽標準唸法，再挑戰「聽音辨識 O / X」！</p>
+        </div>
+        <div class="hero-actions">
+          <button class="action-btn btn-white" id="playAllPhonicsBtn">🔊 朗讀全部 Pp–Tt</button>
+        </div>
+      </div>
+
+      <div class="phonics-grid" id="phonicsGrid"></div>
+
+      <div class="card-panel mt-lg">
+        <div class="panel-title-row">
+          <h3>🎧 Listen and Check 聽音辨識練習 (p.49)</h3>
+          <button class="action-btn btn-soft" id="newPhonicsCheckBtn">🔄 換一題</button>
+        </div>
+        <p class="section-desc">聽聽看這兩個單字的「字首音」相不相同？相同選 <strong>⭕ O</strong>，不同選 <strong>❌ X</strong>！</p>
+
+        <div class="phonics-check-stage">
+          <button class="big-listen-btn" id="playPhonicsPairBtn">
+            <span class="listen-icon">🔊</span>
+            <span>點我聽兩個單字</span>
+          </button>
+
+          <div class="ox-buttons">
+            <button class="ox-btn ox-o" id="chooseOBtn" data-ans="same">
+              <span class="ox-symbol">⭕</span>
+              <span>字首音相同 (O)</span>
+            </button>
+            <button class="ox-btn ox-x" id="chooseXBtn" data-ans="diff">
+              <span class="ox-symbol">❌</span>
+              <span>字首音不同 (X)</span>
+            </button>
+          </div>
+
+          <div class="phonics-check-result" id="phonicsCheckResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: STORY & SONG ==================== -->
+    <section class="tab-panel" id="panel-story">
+      <div class="section-hero hero-mint-warm">
+        <div>
+          <span class="hero-tag">Story Time &amp; Song · p.40–43, p.47, p.93</span>
+          <h2>📖 故事劇場與「What's This?」歡唱歌謠</h2>
+          <p>跟著 Amber、Mia、Edison 與 Abu 一起參與 <strong>Project Pencil Case</strong> 愛心文具援非洲計畫！</p>
+        </div>
+        <div class="hero-actions">
+          <button class="action-btn btn-white" id="playStoryAllBtn">▶️ 連續播放故事</button>
+          <button class="action-btn btn-yellow" id="toggleStoryZhBtn">👁️ 隱藏中文翻譯</button>
+        </div>
+      </div>
+
+      <div class="story-list" id="storyList"></div>
+
+      <div class="card-panel mt-lg">
+        <div class="panel-title-row">
+          <h3>🔢 Number the Pictures in Order 故事順序排排看 (p.43)</h3>
+          <button class="action-btn btn-soft" id="resetOrderBtn">🔄 重新排列</button>
+        </div>
+        <p class="section-desc">請依照故事發生的先後順序，依序點擊下方 3 張圖卡（1 → 2 → 3）：</p>
+        <div class="story-order-grid" id="storyOrderGrid"></div>
+        <div class="order-feedback" id="orderFeedback"></div>
+      </div>
+
+      <div class="card-panel mt-lg song-panel">
+        <div class="panel-title-row">
+          <div>
+            <h3>🎵 Song: What's This? (p.47)</h3>
+            <p class="song-tune">Tune: Ten Little Indians（十個印第安小朋友旋律）</p>
+          </div>
+          <div class="song-controls">
+            <button class="action-btn btn-primary" id="playSongMelodyBtn">🎹 播放旋律＋歌詞</button>
+            <button class="action-btn btn-soft" id="readSongLyricsBtn">🔊 逐句朗讀歌詞</button>
+          </div>
+        </div>
+        <div class="song-lyrics" id="songLyrics"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DISCOVER ==================== -->
+    <section class="tab-panel" id="panel-discover">
+      <div class="section-hero hero-coral-warm">
+        <div>
+          <span class="hero-tag">Discover · p.50–51</span>
+          <h2>📕 Parts of a Book 書籍資訊大探索</h2>
+          <p>在圖書館裡，怎麼快速認識一本書？點擊書本上的數字圓點 1–4 探索秘密吧！</p>
+        </div>
+      </div>
+
+      <div class="book-explorer-layout">
+        <div class="open-book-visual">
+          <div class="book-back-cover">
+            <div class="book-blurb">
+              <div class="blurb-line"></div>
+              <div class="blurb-line short"></div>
+              <div class="blurb-owl">🦉</div>
+            </div>
+            <div class="book-barcode">
+              <div class="barcode-bars"></div>
+              <span class="barcode-num">ISBN 978-0-545-79035-2</span>
+            </div>
+            <button class="hotspot hs-1 active" data-part="isbn" aria-label="ISBN">1</button>
+          </div>
+
+          <div class="book-spine">
+            <span>YEAR 1</span>
+          </div>
+
+          <div class="book-front-cover">
+            <div class="cover-author en-font">J. K. ROWLING</div>
+            <button class="hotspot hs-3" data-part="author" aria-label="author">3</button>
+
+            <div class="cover-title en-font">Harry Potter</div>
+            <div class="cover-sub en-font">SORCERER'S STONE</div>
+            <button class="hotspot hs-2" data-part="title" aria-label="title">2</button>
+
+            <div class="cover-art">🚂✨🏰</div>
+
+            <div class="cover-illustrator en-font">Illustrated by Jim Kay</div>
+            <button class="hotspot hs-4" data-part="illustrator" aria-label="illustrator">4</button>
+          </div>
+        </div>
+
+        <div class="book-part-detail" id="bookPartDetail"></div>
+      </div>
+
+      <div class="book-parts-grid" id="bookPartsGrid"></div>
+
+      <div class="card-panel mt-lg">
+        <div class="panel-title-row">
+          <h3>🏛️ 圖書館禮儀標誌 Library Signs (p.50)</h3>
+        </div>
+        <div class="signs-grid" id="signsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: QUIZ & MOCK EXAM ==================== -->
+    <section class="tab-panel" id="panel-quiz">
+      <div class="section-hero hero-gold-warm">
+        <div>
+          <span class="hero-tag">Unit 3 Exam &amp; Challenge Arena</span>
+          <h2>📝 模擬考題庫與綜合測驗</h2>
+          <p>選擇模擬考卷或單項特訓，每答對一題都能獲得 ⭐ 星星解鎖 Q 版賽車！</p>
+        </div>
+      </div>
+
+      <div class="quiz-mode-grid" id="quizModeGrid">
+        <button class="quiz-mode-card active" data-mode="exam">
+          <span class="qm-icon">📝</span>
+          <strong>模擬考題庫</strong>
+          <small>10/20/24 題計分考卷＋錯題重練</small>
+        </button>
+        <button class="quiz-mode-card" data-mode="listening">
+          <span class="qm-icon">🎧</span>
+          <strong>聽力大挑戰</strong>
+          <small>聽發音選出正確的單字或文具</small>
+        </button>
+        <button class="quiz-mode-card" data-mode="aan">
+          <span class="qm-icon">🥋</span>
+          <strong>a / an 閃電配對</strong>
+          <small>快速判斷該用 a 還是 an</small>
+        </button>
+        <button class="quiz-mode-card" data-mode="phonics">
+          <span class="qm-icon">🔤</span>
+          <strong>自然發音 P–T</strong>
+          <small>聽單字選出正確的開頭字母</small>
+        </button>
+        <button class="quiz-mode-card" data-mode="spelling">
+          <span class="qm-icon">✏️</span>
+          <strong>拼字小能手</strong>
+          <small>依序點選字母拼出文具單字</small>
+        </button>
+      </div>
+
+      <div class="card-panel quiz-stage mt-md" id="quizStage"></div>
+    </section>
+
+    <!-- ==================== TAB 7: AWARDS, MISTAKES & UNIT 4 PREVIEW ==================== -->
+    <section class="tab-panel" id="panel-awards">
+      <div class="section-hero hero-gold-warm">
+        <div>
+          <span class="hero-tag">Mistake Notebook · Champion Certificate · Unit 4 Preview</span>
+          <h2>🏆 錯題特訓本、冠軍獎狀與單元預告</h2>
+          <p>把答錯的題目一一攻克，再領取印有自己名字的專屬英文賽車冠軍獎狀！</p>
+        </div>
+      </div>
+
+      <!-- 🛠️ 錯題特訓本 -->
+      <div class="card-panel">
+        <div class="panel-title-row">
+          <h3>🛠️ 跨回合錯題特訓本</h3>
+          <button class="action-btn btn-soft" id="clearMistakesBtn">🗑️ 清空錯題本</button>
+        </div>
+        <p class="section-desc">在賽車大賽或模擬考中答錯的題目會自動收錄在這裡，點擊「🔊 聽發音」複習，學會後點「✅ 已學會」移除！</p>
+        <div class="mistake-list" id="mistakeList"></div>
+      </div>
+
+      <!-- 🏆 冠軍獎狀生成器 -->
+      <div class="card-panel mt-lg">
+        <div class="panel-title-row">
+          <h3>🏆 專屬英文賽車冠軍獎狀（可下載／列印）</h3>
+        </div>
+        <div class="cert-controls">
+          <input type="text" id="certNameInput" class="cert-input" placeholder="輸入小朋友的名字（例：小安）" maxlength="16" />
+          <button class="action-btn btn-primary" id="refreshCertBtn">✨ 更新獎狀</button>
+          <button class="action-btn btn-yellow" id="downloadCertBtn">📥 下載獎狀 (PNG)</button>
+          <button class="action-btn btn-soft" id="printCertBtn">🖨️ 列印獎狀</button>
+        </div>
+        <div class="cert-preview-wrap">
+          <canvas id="certCanvas" width="1200" height="850"></canvas>
+        </div>
+      </div>
+
+      <!-- 🔜 Unit 4 預告賽道 -->
+      <div class="card-panel mt-lg">
+        <div class="panel-title-row">
+          <h3>🗺️ 多單元擴充預告：Unit 4 "What Color Is It?"</h3>
+          <span class="hint-badge">點色卡提前暖身發音 🔊</span>
+        </div>
+        <p class="section-desc">下一站將前往「色彩彩虹賽道」！可以先點下方顏色卡片預習發音喔：</p>
+        <div class="unit4-preview-grid" id="unit4PreviewGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 👀 護眼休息提醒視窗 -->
+  <div class="eyecare-modal hidden" id="eyecareModal" role="dialog" aria-modal="true">
+    <div class="eyecare-card">
+      <div style="font-size:3rem">👀🌿🏎️</div>
+      <h3>眼睛休息時間到囉！</h3>
+      <p>Q 版小車提醒你：已經認真學英文一段時間了，快看看遠方的綠色植物、伸伸懶腰休息 5 分鐘再繼續衝刺吧！</p>
+      <button class="action-btn btn-primary" id="eyecareCloseBtn">我知道了，繼續加油！ ✨</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <p>✦ ABC 萌車大冒險｜Unit 3: What's This? Q版3D互動學習平台（支援手機離線 App） ✦</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="race3d.js"></script>
+  <script src="extras.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
