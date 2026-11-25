@@ -336,6 +336,20 @@ window.AppExtras = (() => {
     return { draw };
   })();
 
+  // Detect LINE / FB / IG in-app browser and show friendly tip banner
+  document.addEventListener('DOMContentLoaded', () => {
+    const ua = navigator.userAgent || '';
+    const isInApp = /Line\/|FBAN|FBAV|Instagram/i.test(ua);
+    const banner = document.getElementById('inapp-browser-banner');
+    const closeBtn = document.getElementById('closeInappBannerBtn');
+    if (isInApp && banner) {
+      banner.classList.remove('hidden');
+    }
+    if (closeBtn && banner) {
+      closeBtn.addEventListener('click', () => banner.classList.add('hidden'));
+    }
+  });
+
   // Register PWA Service Worker when served over http/https
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});

@@ -62,6 +62,33 @@ html, body {
 .mt-md { margin-top: 1.25rem; }
 .mt-lg { margin-top: 1.85rem; }
 
+/* LINE / App 內建瀏覽器提醒橫幅 */
+.inapp-browser-banner {
+  background: #fff3d6;
+  border-bottom: 2.5px solid var(--gold);
+  color: var(--ink);
+  padding: 0.55rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+}
+.inapp-close-btn {
+  border: 2px solid var(--border-brown);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
 /* 連勝火苗橫幅 & 浮動提示層 */
 .streak-toast-banner {
   position: fixed;
