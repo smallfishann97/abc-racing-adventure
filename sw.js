@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-racing-island-v3';
+const CACHE_NAME = 'english-racing-island-v4';
 const ASSETS = [
   './',
   './index.html',
