@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-racing-island-v1';
+const CACHE_NAME = 'english-racing-island-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,9 @@ const ASSETS = [
   './extras.js',
   './app.js',
   './favicon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
   './manifest.json'
 ];
 
