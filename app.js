@@ -213,6 +213,28 @@
     return copy;
   }
 
+  // Non-repeating shuffled deck queue (prevents duplicate / back-to-back repeats)
+  const deckQueues = {};
+  const deckLastItem = {};
+  function drawFromDeck(key, sourceArray) {
+    if (!deckQueues[key] || deckQueues[key].length === 0) {
+      let fresh = shuffle(sourceArray);
+      if (fresh.length > 1 && deckLastItem[key] && fresh[0] === deckLastItem[key]) {
+        const swapIdx = 1 + Math.floor(Math.random() * (fresh.length - 1));
+        [fresh[0], fresh[swapIdx]] = [fresh[swapIdx], fresh[0]];
+      }
+      deckQueues[key] = fresh;
+    }
+    const picked = deckQueues[key].shift();
+    deckLastItem[key] = picked;
+    return picked;
+  }
+  function resetRaceDecks() {
+    ['race_stationery', 'race_aan', 'race_phonics', 'race_exam', 'race_speaking', 'race_mix_modes'].forEach(k => {
+      delete deckQueues[k];
+    });
+  }
+
   // ================= NAVIGATION & HEADER =================
   function initHeaderAndNav() {
     document.getElementById('starCount').textContent = state.stars;
@@ -997,7 +1019,7 @@
     state.quizCount += 1;
 
     if (state.quizMode === 'listening') {
-      const target = UNIT3_DATA.stationery[Math.floor(Math.random() * UNIT3_DATA.stationery.length)];
+      const target = drawFromDeck('quiz_listening', UNIT3_DATA.stationery);
       const others = shuffle(UNIT3_DATA.stationery.filter(s => s.id !== target.id)).slice(0, 3);
       const options = shuffle([target, ...others]);
       state.quizCurrent = target;
@@ -1030,7 +1052,7 @@
       });
 
     } else if (state.quizMode === 'aan') {
-      const target = UNIT3_DATA.aAnWords[Math.floor(Math.random() * UNIT3_DATA.aAnWords.length)];
+      const target = drawFromDeck('quiz_aan', UNIT3_DATA.aAnWords);
       state.quizCurrent = target;
 
       stage.innerHTML = `
@@ -1059,8 +1081,9 @@
       });
 
     } else if (state.quizMode === 'phonics') {
-      const group = UNIT3_DATA.phonics[Math.floor(Math.random() * UNIT3_DATA.phonics.length)];
-      const word = group.words[Math.floor(Math.random() * group.words.length)];
+      const allPhonics = UNIT3_DATA.phonics.flatMap(g => g.words.map(w => ({ group: g, word: w })));
+      const picked = drawFromDeck('quiz_phonics', allPhonics);
+      const { group, word } = picked;
       state.quizCurrent = { group, word };
 
       stage.innerHTML = `
@@ -1091,7 +1114,7 @@
       });
 
     } else if (state.quizMode === 'spelling') {
-      const target = UNIT3_DATA.stationery[Math.floor(Math.random() * UNIT3_DATA.stationery.length)];
+      const target = drawFromDeck('quiz_spelling', UNIT3_DATA.stationery);
       state.quizCurrent = target;
       state.spellTyped = [];
       const letters = shuffle(target.word.split('').map((ch, i) => ({ ch, idx: i })));
@@ -1674,6 +1697,7 @@
     state.race.pkTurn = 1;
     state.race.wrongCount = 0;
     state.race.locked = false;
+    resetRaceDecks();
     updateRacerPositions();
     nextRaceQuestion();
   }
@@ -1681,11 +1705,11 @@
   function buildRaceQuestion() {
     const track = state.race.track;
     const mode = (track === 'mix' || track === 'pk')
-      ? ['stationery', 'aan', 'phonics', 'exam'][Math.floor(Math.random() * 4)]
+      ? drawFromDeck('race_mix_modes', ['stationery', 'aan', 'phonics', 'exam'])
       : track;
 
     if (mode === 'stationery') {
-      const target = UNIT3_DATA.stationery[Math.floor(Math.random() * UNIT3_DATA.stationery.length)];
+      const target = drawFromDeck('race_stationery', UNIT3_DATA.stationery);
       const others = shuffle(UNIT3_DATA.stationery.filter(s => s.id !== target.id)).slice(0, 3);
       const opts = shuffle([target, ...others]);
       return {
@@ -1699,7 +1723,7 @@
     }
 
     if (mode === 'aan') {
-      const target = UNIT3_DATA.aAnWords[Math.floor(Math.random() * UNIT3_DATA.aAnWords.length)];
+      const target = drawFromDeck('race_aan', UNIT3_DATA.aAnWords);
       return {
         tag: '🥋 a / an 甩尾題',
         prompt: `${target.icon}  _____ ${target.word}（${target.zh}）要填哪一個？`,
@@ -1714,8 +1738,8 @@
     }
 
     if (mode === 'phonics') {
-      const group = UNIT3_DATA.phonics[Math.floor(Math.random() * UNIT3_DATA.phonics.length)];
-      const word = group.words[Math.floor(Math.random() * group.words.length)];
+      const allPhonics = UNIT3_DATA.phonics.flatMap(g => g.words.map(w => ({ group: g, word: w })));
+      const { group, word } = drawFromDeck('race_phonics', allPhonics);
       return {
         tag: '🔤 Pp–Tt 氮氣發音題',
         prompt: `${word.icon} 聽發音，「${word.zh}」是哪個字母開頭？`,
@@ -1727,7 +1751,7 @@
     }
 
     // Exam bank question
-    const q = UNIT3_DATA.examBank[Math.floor(Math.random() * UNIT3_DATA.examBank.length)];
+    const q = drawFromDeck('race_exam', UNIT3_DATA.examBank);
     return {
       tag: `📝 ${q.category}`,
       prompt: q.prompt,
@@ -1744,7 +1768,7 @@
 
     // Special Mode 1: 🎤 Speaking Voice Boost Race
     if (state.race.track === 'speaking') {
-      const target = SPEAKING_PROMPTS[Math.floor(Math.random() * SPEAKING_PROMPTS.length)];
+      const target = drawFromDeck('race_speaking', SPEAKING_PROMPTS);
       const micSupported = window.AppExtras && window.AppExtras.VoiceMic.isSupported();
       panel.innerHTML = `
         <span class="exam-cat-tag">🎤 口說發音氮氣加速</span>

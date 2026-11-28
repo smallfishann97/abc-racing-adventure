@@ -479,33 +479,33 @@ const UNIT3_DATA = {
   ],
 
   examBank: [
-    // 文具單字 (Vocabulary)
+    // 文具單字 (Vocabulary) — 4 種不同考法
     {
       id: 'ex1',
       category: '文具單字',
-      prompt: '「橡皮擦」的英文單字是哪一個？',
-      audio: 'eraser',
-      options: ['ruler', 'eraser', 'marker', 'pencil'],
+      prompt: '寫作業不小心寫錯字時，你需要借哪一種文具來擦掉？',
+      audio: 'an eraser',
+      options: ['a ruler', 'an eraser', 'a marker', 'a book'],
       answer: 1,
-      explain: 'eraser 是「橡皮擦」；ruler 是尺、marker 是彩色筆、pencil 是鉛筆。'
+      explain: 'eraser 是「橡皮擦」，可以用來擦掉鉛筆寫錯的字！'
     },
     {
       id: 'ex2',
+      category: '文具單字',
+      prompt: '想在筆記本上畫出一條筆直的線，應該用哪一個文具？',
+      audio: 'a ruler',
+      options: ['a ruler', 'a book', 'a pencil', 'an eraser'],
+      answer: 0,
+      explain: 'ruler 是「尺」（a ruler 一把尺），用來量長度與畫直線。'
+    },
+    {
+      id: 'ex3',
       category: '文具單字',
       prompt: '單字 "marker" 的中文意思是什麼？',
       audio: 'marker',
       options: ['原子筆', '橡皮擦', '彩色筆／麥克筆', '筆記本'],
       answer: 2,
       explain: 'marker 是「彩色筆、麥克筆」；原子筆是 pen。'
-    },
-    {
-      id: 'ex3',
-      category: '文具單字',
-      prompt: '單字 "ruler" 的中文意思是什麼？',
-      audio: 'ruler',
-      options: ['尺', '書', '鉛筆', '兔子'],
-      answer: 0,
-      explain: 'ruler 是「尺」（a ruler 一把尺）。'
     },
     {
       id: 'ex4',
@@ -517,7 +517,7 @@ const UNIT3_DATA = {
       explain: 'pen 是「原子筆」，pencil 是「鉛筆」，別搞混囉！'
     },
 
-    // a / an 文法 (Grammar)
+    // a / an 文法 (Grammar) — 5 種不同考法（填空／規則／選擇／挑錯／配對）
     {
       id: 'ex5',
       category: 'a / an 文法',
@@ -530,11 +530,11 @@ const UNIT3_DATA = {
     {
       id: 'ex6',
       category: 'a / an 文法',
-      prompt: "選出正確的空格：It's _____ book.",
-      audio: "It's a book.",
-      options: ['a', 'an', 'is', 'am'],
-      answer: 0,
-      explain: 'book 是子音 b 開頭，所以用 a（a book）。'
+      prompt: 'Kung Fu Abu 說，單字是哪五個「母音字母」開頭時前面要用 an？（課本 p.52）',
+      audio: 'a, e, i, o, u',
+      options: ['a, b, c, d, e', 'p, q, r, s, t', 'a, e, i, o, u', 'a, e, i, y, z'],
+      answer: 2,
+      explain: '記住母音五兄弟 a, e, i, o, u 開頭的單字要用 an，其他子音用 a！'
     },
     {
       id: 'ex7',
@@ -548,11 +548,11 @@ const UNIT3_DATA = {
     {
       id: 'ex8',
       category: 'a / an 文法',
-      prompt: '下列哪一個單字前面應該用 "a"？（課本 p.52）',
-      audio: 'apple, umbrella, ant, duck',
-      options: ['apple', 'umbrella', 'ant', 'duck'],
-      answer: 3,
-      explain: 'duck（鴨子）是子音 d 開頭，用 a duck；apple、umbrella、ant 都是母音開頭要用 an。'
+      prompt: '抓蟲挑戰！下列哪一個片語的 a / an 用法「有錯」？',
+      audio: 'a duck, an apple, an umbrella, an ant',
+      options: ['a duck', 'an apple', 'a umbrella', 'an ant'],
+      answer: 2,
+      explain: 'umbrella（雨傘）是母音 u 開頭，應該寫成 an umbrella 才對喔！'
     },
     {
       id: 'ex9',
@@ -564,7 +564,7 @@ const UNIT3_DATA = {
       explain: 'otter 是母音 o 開頭用 an；tiger 是子音 t 開頭用 a。'
     },
 
-    // What's this / that 句型 (Sentences)
+    // What's this / that 句型 (Sentences) — 5 種不同考法（近指／重組／對話填空／辨正／應答）
     {
       id: 'ex10',
       category: '核心句型',
@@ -572,16 +572,16 @@ const UNIT3_DATA = {
       audio: "What's this?",
       options: ["What's that?", "What's this?", 'How are you?', 'How old are you?'],
       answer: 1,
-      explain: 'this 表示「這個（近）」；所以「這是什麼？」是 What\'s this?。'
+      explain: "this 表示「這個（近）」；所以「這是什麼？」是 What's this?。"
     },
     {
       id: 'ex11',
       category: '核心句型',
-      prompt: '指著「遠方」的一本書問「那是什麼？」，應該怎麼說？',
+      prompt: '句子重組：把「that / ? / What\'s」排成詢問遠方物品的正確問句！',
       audio: "What's that?",
-      options: ["What's this?", "It's a book.", "What's that?", 'Good job!'],
-      answer: 2,
-      explain: 'that 表示「那個（遠）」；所以「那是什麼？」是 What\'s that?。'
+      options: ["That what's?", "What's that?", "? That's what", "What's ? that"],
+      answer: 1,
+      explain: "詢問遠方物品「那是什麼？」的正確語序是 What's that?。"
     },
     {
       id: 'ex12',
@@ -599,19 +599,19 @@ const UNIT3_DATA = {
       audio: "It's a marker.",
       options: ["It's a eraser.", "It's an marker.", "It's a marker.", "It's an ruler."],
       answer: 2,
-      explain: 'marker 是子音 m 開頭，所以 It\'s a marker. 是正確的！'
+      explain: "marker 是子音 m 開頭，所以 It's a marker. 是正確的！"
     },
     {
       id: 'ex14',
       category: '核心句型',
-      prompt: "句子 \"It's an eraser.\" 的中文意思是？",
-      audio: "It's an eraser.",
-      options: ['它是一枝鉛筆。', '它是一把尺。', '它是一塊橡皮擦。', '這是一本書。'],
-      answer: 2,
-      explain: "It's an eraser. 的意思是「它是一塊橡皮擦。」"
+      prompt: '當同學指著桌上的書問你 "What\'s this?" 時，哪一句是最自然的回答？',
+      audio: "What's this? It's a book.",
+      options: ["I'm fine.", "It's a book.", "You're welcome.", 'Good job!'],
+      answer: 1,
+      explain: "別人問 What's this?（這是什麼？），要回答 It's a book.（它是一本書。）。"
     },
 
-    // Daily Talk & Story Time
+    // Daily Talk & Story Time — 4 種情境
     {
       id: 'ex15',
       category: '日常對話',
@@ -633,11 +633,11 @@ const UNIT3_DATA = {
     {
       id: 'ex17',
       category: '日常對話',
-      prompt: '當老師稱讚你 "Good job!" 時，你可以禮貌回答什麼？',
-      audio: 'Good job! Thanks!',
-      options: ['Stop!', 'Thanks!', 'No Pets!', "What's that?"],
+      prompt: '在海灘淨灘或看到超帥的東西時，可以開心地讚嘆「酷！」怎麼說？',
+      audio: 'Cool!',
+      options: ['Oh, no!', 'Cool!', 'Stop!', 'Thanks!'],
       answer: 1,
-      explain: '收到稱讚時可以說 Thanks!（謝謝！）。'
+      explain: 'Cool! 的意思是「酷！」（課本 p.46 & p.92 Daily Talk）。'
     },
     {
       id: 'ex18',
@@ -649,7 +649,7 @@ const UNIT3_DATA = {
       explain: 'Project Pencil Case 是愛心文具援非洲計畫，將文具寄往衣索比亞（Ethiopia）！'
     },
 
-    // 自然發音 Pp-Tt (Phonics)
+    // 自然發音 Pp-Tt (Phonics) — 3 種不同考法（同首音／發音字母／找不同）
     {
       id: 'ex19',
       category: '自然發音',
@@ -662,11 +662,11 @@ const UNIT3_DATA = {
     {
       id: 'ex20',
       category: '自然發音',
-      prompt: '下列哪一個單字與 "tiger" 的字首音相同？',
-      audio: 'tiger',
-      options: ['turtle', 'snake', 'rabbit', 'quiz'],
-      answer: 0,
-      explain: 'tiger 和 turtle 都是 Tt /t/ 開頭！'
+      prompt: '單字 "queen"（皇后）和 "quiz"（小測驗）都是哪個字母開頭，發 /kw/ 的音？',
+      audio: 'queen, quiz',
+      options: ['Pp', 'Qq', 'Rr', 'Tt'],
+      answer: 1,
+      explain: 'queen 和 quiz 都是 Qq /kw/ 開頭的自然發音單字（課本 p.48）。'
     },
     {
       id: 'ex21',
@@ -678,24 +678,24 @@ const UNIT3_DATA = {
       explain: 'sun、snake、six 都是 Ss /s/ 開頭，只有 red 是 Rr /r/ 開頭。'
     },
 
-    // 書籍探索 Parts of a Book
+    // 書籍探索 Parts of a Book — 3 種不同考法（實例判斷／功能理解／圖書館標誌）
     {
       id: 'ex22',
       category: '書籍資訊',
-      prompt: '書本封面上的「書名」，英文是什麼？（課本 p.51）',
-      audio: 'title',
-      options: ['author', 'title', 'illustrator', 'ISBN'],
+      prompt: '在《Harry Potter》書本封面上印著 "J. K. Rowling"，這是書本的哪一項資訊？（課本 p.51）',
+      audio: 'author',
+      options: ['title（書名）', 'author（作者）', 'illustrator（繪者）', 'ISBN（書碼）'],
       answer: 1,
-      explain: 'title 是「書名」；author 是作者、illustrator 是繪者、ISBN 是國際標準書碼。'
+      explain: 'J. K. Rowling 是寫出哈利波特故事的「作者（author）」！'
     },
     {
       id: 'ex23',
       category: '書籍資訊',
-      prompt: '為書本畫插圖的「繪者」，英文是什麼？（課本 p.51）',
-      audio: 'illustrator',
+      prompt: '書本封底條碼上方、用來像身分證一樣識別每本書的「國際標準書碼」簡稱是？',
+      audio: 'ISBN',
       options: ['title', 'ISBN', 'author', 'illustrator'],
-      answer: 3,
-      explain: 'illustrator 是「繪者」，負責繪製書中的插圖。'
+      answer: 1,
+      explain: 'ISBN 是「國際標準書碼」，圖書館與書店常用它快速找書。'
     },
     {
       id: 'ex24',
